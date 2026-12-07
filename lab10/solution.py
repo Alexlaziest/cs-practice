@@ -17,13 +17,15 @@ def matrix_vector_product(matrix, vector):
 def matrix_multiply(left, right):
     return (np.array(left)@np.array(right)).tolist()
 
+def transpose_matrix(matrix):
+    return np.array(matrix).T.tolist()
 
+def solve_system(matrix, vector):
+    return np.round(np.linalg.solve(np.array(matrix), np.array(vector)), 6).tolist()
 
+def tensor_channel_mean(tensor):
+    return np.array(tensor).mean(axis=-1).tolist()
 
-
-
-
-
-
-
+def point_distance(first, second):
+    return float(np.round(np.linalg.norm(np.array(first) - np.array(second)), 6))
 
