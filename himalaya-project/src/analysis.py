@@ -1,4 +1,5 @@
 from load_data import load_data
+from charts import plot_years
 
 def average_members(rows):
     mem = 0
@@ -73,3 +74,5 @@ with open("results/answers.txt", "w", encoding="utf-8") as file:
     for line in lines:
         print(line)
         file.write(line + "\n")
+
+plot_years(year_averages)
