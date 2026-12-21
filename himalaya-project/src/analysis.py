@@ -1,5 +1,5 @@
 from load_data import load_data
-from charts import plot_years
+from charts import plot_years, plot_seasons, plot_histogram, plot_scatter
 
 def average_members(rows):
     mem = 0
@@ -76,3 +76,6 @@ with open("results/answers.txt", "w", encoding="utf-8") as file:
         file.write(line + "\n")
 
 plot_years(year_averages)
+plot_seasons(season_averages)
+plot_histogram(rows)
+plot_scatter(rows)
