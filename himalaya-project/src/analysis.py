@@ -46,24 +46,30 @@ def best_season(averages):
 
 rows = load_data("data/source.csv")
 
-print("Количество экспедиций:", len(rows))
-print("Среднее число участников:", round(average_members(rows), 2))
-print("Средний размер экспедиции:", round(average_membersandstaff(rows), 2))
-
 season_averages = average_group(rows, "season")
-best = best_season(season_averages)
-
-print("Лидирующий сезон:", best)
-print("Среднее число участников в нём:", round(season_averages[best], 2))
-
 year_averages = average_group(rows, "year")
 
-for year in sorted(year_averages):
-    print(year, round(year_averages[year], 2))
-
+best = best_season(season_averages)
 spring = season_averages["Spring"]
 autumn = season_averages["Autumn"]
 
-print("Весна:", round(spring, 2))
-print("Осень:", round(autumn, 2))
-print("Разница (весна минус осень):", round(spring - autumn, 2))
+lines = [
+    f"Количество экспедиций: {len(rows)}",
+    f"Среднее число участников: {average_members(rows):.2f}",
+    f"Средний размер экспедиции: {average_membersandstaff(rows):.2f}",
+    f"Лидирующий сезон: {best}",
+    f"Среднее число участников в нём: {season_averages[best]:.2f}",
+    f"Весна: {spring:.2f}",
+    f"Осень: {autumn:.2f}",
+    f"Разница (весна минус осень): {spring - autumn:.2f}",
+    "",
+    "Среднее число участников по годам:"
+]
+
+for year in sorted(year_averages):
+    lines.append(f"{year}: {year_averages[year]:.2f}")
+
+with open("results/answers.txt", "w", encoding="utf-8") as file:
+    for line in lines:
+        print(line)
+        file.write(line + "\n")
