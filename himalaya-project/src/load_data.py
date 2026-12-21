@@ -10,3 +10,4 @@ def load_data(filename):
             row["hired_staff"] = int(row["hired_staff"])
             rows.append(row)
     return rows
+
